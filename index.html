@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SPANO Excellence · Tests de diagnostico empresarial 2028</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--bg-alt:#f7f5f2;--bg-dark:#0a0a0a;--ink:#0a0a0a;--ink-soft:#2a2a2a;--muted:#6b6862;--muted-light:#9a968f;--border:#e5e2dd;--border-dark:#1a1a1a;--accent:#8B7355;--accent-light:#B89968;--opt:#3D5A40;--cen:#2D4263;--pes:#8B6914;--cis:#5C1A1A;--heat-good-bg:#EDF1E7;--heat-mid-bg:#F5E9CF;--heat-bad-bg:#F0D8D2;--good:#3D5A40;--mid:#8B6914;--bad:#5C1A1A;--serif:'Cormorant Garamond','Playfair Display',Georgia,serif;--sans:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);transition:color .2s}
+a:hover{color:var(--accent)}
+.container{max-width:980px;margin:0 auto;padding:48px 32px}
+.viewer-warn{background:linear-gradient(135deg,#8B6914,#B89968);color:#fff;padding:18px 22px;text-align:center;font-family:var(--sans);font-size:13px;line-height:1.55;border-bottom:2px solid #5C4A36}
+.viewer-warn strong{display:block;font-size:14px;margin-bottom:6px;letter-spacing:.6px;text-transform:uppercase}
+.viewer-warn .vw-tip{font-size:12px;color:#fff7e6;margin-top:6px;display:block}
+header.hero{background:var(--bg-dark);color:#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--border-dark)}
+.hero-bg{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.hero-inner{max-width:980px;margin:0 auto;padding:64px 32px 56px;position:relative;z-index:2}
+.brand-block{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px;flex-wrap:wrap;gap:20px}
+.brand-tagline{font-family:var(--serif);font-style:italic;font-weight:300;font-size:13px;color:#d0ccc4;letter-spacing:.5px;max-width:300px;text-align:right;line-height:1.4}
+.brand-tagline strong{color:#fff;font-weight:500;font-style:normal}
+.doc-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent-light);font-weight:500;margin-bottom:16px}
+h1.hero-title{font-family:var(--serif);font-weight:400;font-size:52px;line-height:1.08;margin:0 0 16px;letter-spacing:-1px;color:#fff}
+h1.hero-title em{font-style:italic;color:var(--accent-light);font-weight:300}
+.hero-sub{font-size:16px;color:#c7c2b8;max-width:780px;font-weight:300;line-height:1.6;margin:0}
+.hero-divider{width:60px;height:1px;background:var(--accent);margin:24px 0 20px}
+nav.tabs{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.tabs-inner{max-width:980px;margin:0 auto;display:flex;gap:0;padding:0 16px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner::-webkit-scrollbar{display:none}
+.tab{padding:18px 24px;color:var(--muted);font-weight:500;font-size:12px;cursor:pointer;border-bottom:1px solid transparent;white-space:nowrap;transition:.2s;text-transform:uppercase;letter-spacing:1.2px}
+.tab:hover{color:var(--ink)}
+.tab.active{color:var(--ink);border-bottom-color:var(--accent)}
+section{padding:56px 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+.section-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:12px}
+h2{font-family:var(--serif);font-size:36px;margin:0 0 14px;font-weight:400;line-height:1.12;letter-spacing:-.5px;color:var(--ink)}
+h2 em{font-style:italic;color:var(--accent)}
+h3{font-family:var(--serif);font-size:24px;margin:28px 0 12px;font-weight:500;color:var(--ink)}
+h4{font-family:var(--sans);font-size:13px;margin:20px 0 10px;font-weight:600;color:var(--ink);text-transform:uppercase;letter-spacing:1.5px}
+p{margin:0 0 14px;color:var(--ink-soft);font-size:15px}
+.lead{color:var(--muted);font-size:16px;margin-bottom:24px;max-width:820px;line-height:1.7;font-weight:300}
+.alert{padding:18px 22px;margin:20px 0;font-size:14px;border-left:3px solid;background:var(--bg-alt);line-height:1.6}
+.alert strong{color:var(--ink)}
+.alert-info{border-color:var(--accent)}
+.alert-good{border-color:var(--opt)}
+.quiz{background:var(--bg-alt);padding:30px;margin-top:26px;border:1px solid var(--border)}
+.quiz-block{margin-bottom:22px;padding:22px;background:#fff;border:1px solid var(--border);border-left:3px solid var(--accent)}
+.quiz-block h4{margin:0 0 6px;display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;color:var(--ink)}
+.quiz-block .block-id{font-family:var(--serif);font-size:14px;font-style:italic;color:var(--accent);text-transform:none;letter-spacing:0;font-weight:500}
+.quiz-block .block-name{font-family:var(--serif);font-size:20px;text-transform:none;letter-spacing:-.2px;font-weight:500;color:var(--ink);flex:1;margin-left:8px}
+.quiz-block .weight{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:500}
+.quiz-block .desc{font-size:13px;color:var(--muted);margin-bottom:16px;font-weight:300;line-height:1.6}
+.quiz-q{margin:12px 0;padding-bottom:12px;border-bottom:1px dashed var(--border)}
+.quiz-q:last-child{border-bottom:none;padding-bottom:0}
+.quiz-q .qtext{font-size:14px;margin-bottom:10px;color:var(--ink);line-height:1.5}
+.quiz-q .qtext .qnum{font-weight:600;color:var(--accent)}
+.quiz-opts{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.quiz-radio{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none;clip:rect(0 0 0 0)}
+.quiz-opt{display:inline-block;padding:11px 16px;border:1px solid var(--border);cursor:pointer;font-size:13px;color:var(--muted);background:#fff;transition:.15s;user-select:none;-webkit-user-select:none;font-family:var(--sans);line-height:1.4}
+.quiz-opt:hover{border-color:var(--ink);color:var(--ink)}
+.quiz-opt:active{transform:scale(0.98)}
+.quiz-radio.v0:checked + .quiz-opt{background:var(--heat-bad-bg);border-color:var(--bad);color:var(--bad);font-weight:600}
+.quiz-radio.v5:checked + .quiz-opt{background:var(--heat-mid-bg);border-color:var(--mid);color:var(--mid);font-weight:600}
+.quiz-radio.v10:checked + .quiz-opt{background:var(--heat-good-bg);border-color:var(--good);color:var(--good);font-weight:600}
+.quiz-radio:focus + .quiz-opt{outline:2px solid var(--accent);outline-offset:2px}
+.result-fallback{margin-top:32px;padding:32px;background:var(--bg-dark);color:#fff;border:1px solid var(--border-dark);text-align:center}
+.result-fallback h3{color:#fff;font-family:var(--serif);font-size:28px;margin:0 0 12px;font-weight:500}
+.result-fallback p{color:#c7c2b8;font-size:14px;margin:0 0 14px;line-height:1.6}
+.result-fallback p strong{color:var(--accent-light)}
+.result-fallback .rf-steps{background:rgba(255,255,255,.06);padding:18px;border-left:3px solid var(--accent);text-align:left;margin:18px 0}
+.result-fallback .rf-steps p{margin:6px 0;font-size:13px}
+.result-fallback .rf-cta{margin-top:18px;font-size:13px;color:var(--accent-light)}
+.result-fallback .rf-cta a{color:#fff;border-bottom-color:var(--accent-light)}
+.quiz-result{margin-top:32px;padding:32px;background:var(--bg-dark);color:#fff;border:1px solid var(--border-dark)}
+.quiz-result h4{color:var(--accent-light);margin-top:24px}
+.quiz-result h4:first-child{margin-top:0}
+.score-big{font-family:var(--serif);font-size:80px;font-weight:300;line-height:1;color:#fff}
+.score-bar{height:6px;background:rgba(255,255,255,.08);overflow:hidden;margin:16px 0}
+.score-bar-fill{height:100%;background:linear-gradient(90deg,var(--cis),var(--pes),var(--opt));transition:.6s}
+.score-bar-fill.offensive{background:linear-gradient(90deg,#5C1A1A,#8B6914,#B89968,#3D5A40)}
+.score-rec{padding:16px;margin-top:12px;font-size:14px;border-left:2px solid;line-height:1.6;background:rgba(255,255,255,.04)}
+.rec-crit{border-color:#d9a8a8;color:#f0d4d4}
+.rec-vul{border-color:#dcc28e;color:#f5e6c8}
+.rec-mid{border-color:#a8b9d4;color:#d4e0ed}
+.rec-good{border-color:#a8c89c;color:#d4e7c9}
+.block-bars{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
+.bb-row{display:grid;grid-template-columns:220px 1fr 60px;gap:14px;align-items:center;font-size:13px;color:#fff}
+.bb-row .bb-name{font-family:var(--serif);font-size:15px;font-weight:500}
+.bb-row .bb-note{color:#9a968f;font-size:11px;display:block;margin-top:2px;font-family:var(--sans)}
+.bb-bar{height:6px;background:rgba(255,255,255,.08);overflow:hidden}
+.bb-fill{height:100%;transition:.5s}
+button.btn{background:var(--ink);color:#fff;border:none;padding:12px 22px;font-weight:500;cursor:pointer;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-family:var(--sans);transition:.2s}
+button.btn:hover{background:var(--accent)}
+button.btn.ghost{background:transparent;border:1px solid #9a968f;color:#fff}
+button.btn.ghost:hover{background:#fff;color:var(--ink)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.legal-note{font-size:11px;color:var(--muted);padding:14px;background:var(--bg-alt);margin-top:20px;line-height:1.6;border-left:2px solid var(--accent);font-style:italic}
+.ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px 0;color:var(--accent)}
+.ornament .line{flex:1;height:1px;background:var(--border);max-width:120px}
+.ornament .sym{font-family:var(--serif);font-size:16px;font-style:italic}
+footer{padding:48px 0 32px;color:var(--muted-light);font-size:11px;text-align:center;background:var(--bg-dark);border-top:1px solid var(--border-dark);letter-spacing:1.5px}
+footer .ft-logo{margin-bottom:18px;opacity:.9}
+footer .ft-tag{font-family:var(--serif);font-style:italic;color:#c7c2b8;font-size:14px;letter-spacing:.5px;margin-top:6px}
+@media (max-width:768px){
+  .container{padding:32px 16px}section{padding:40px 0}
+  .hero-inner{padding:44px 18px 36px}
+  h1.hero-title{font-size:34px;line-height:1.1;letter-spacing:-.5px}
+  .hero-sub{font-size:14px}.doc-label{font-size:10px}
+  .brand-block{flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:30px}
+  .brand-tagline{text-align:left;max-width:none;font-size:13px}
+  .brand-logo svg{width:230px;height:auto}
+  h2{font-size:26px}h3{font-size:20px}h4{font-size:12px}
+  .lead{font-size:14px}
+  nav.tabs .tab{padding:14px 16px;font-size:11px}
+  .quiz{padding:18px 14px}
+  .quiz-block{padding:16px 14px}
+  .quiz-block h4{flex-direction:column;align-items:flex-start;gap:4px}
+  .quiz-block .block-name{font-size:17px;margin-left:0}
+  .quiz-q .qtext{font-size:13px}
+  .quiz-opts{flex-direction:column;gap:6px}
+  .quiz-opt{width:100%;text-align:center;padding:13px 14px;font-size:13px}
+  .quiz-result,.result-fallback{padding:22px 18px}
+  .score-big{font-size:56px}
+  .result-fallback h3{font-size:22px}
+  .bb-row{grid-template-columns:1fr 60px;grid-template-rows:auto auto;gap:6px 10px;font-size:12px}
+  .bb-row > div:first-child{grid-column:1 / -1}
+  .bb-row .bb-bar{grid-column:1}
+  .bb-row > div:last-child{grid-column:2;grid-row:2}
+  .controls{flex-direction:column}.controls .btn{width:100%}
+  footer{padding:36px 16px 24px}
+  .viewer-warn{font-size:12px;padding:14px 16px}
+}
+@media (max-width:480px){
+  h1.hero-title{font-size:28px}.brand-logo svg{width:200px}
+  h2{font-size:22px}.score-big{font-size:48px}
+}
+@media print{
+  nav.tabs,.viewer-warn,.result-fallback{display:none}
+  header.hero{background:#fff;color:#000}
+  .hero-title,.hero-sub,.brand-tagline{color:#000 !important}
+  section{page-break-inside:avoid}
+  .quiz-result{background:#fff;color:#000;border:1px solid #000}
+  .score-big{color:#000}
+}
+</style>
+</head>
+<body>
+
+<div class="viewer-warn">
+  <strong>Importante para responder los tests</strong>
+  Puedes seleccionar opciones directamente en este visor (las veras marcadas en color). El resultado automatico con puntuacion solo aparece al abrir en navegador web real.
+  <span class="vw-tip">iPhone: pulsa el icono compartir y elige Abrir en Safari. Android: pulsa el menu de WhatsApp y elige Abrir con Chrome.</span>
+</div>
+
+<header class="hero">
+  <svg class="hero-bg" viewBox="0 0 1440 600" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="plex" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+        <g stroke="#fff" stroke-width=".3" fill="none" opacity=".6">
+          <path d="M10,180 L80,20 L160,140 L40,90 Z"/>
+          <path d="M80,20 L190,60 L160,140"/>
+          <path d="M10,180 L160,140 L190,60"/>
+          <path d="M40,90 L80,20"/>
+          <circle cx="10" cy="180" r="1" fill="#fff"/>
+          <circle cx="80" cy="20" r="1" fill="#fff"/>
+          <circle cx="160" cy="140" r="1" fill="#fff"/>
+          <circle cx="40" cy="90" r="1" fill="#fff"/>
+          <circle cx="190" cy="60" r="1" fill="#fff"/>
+        </g>
+      </pattern>
+    </defs>
+    <rect width="1440" height="600" fill="url(#plex)"/>
+  </svg>
+  <div class="hero-inner">
+    <div class="brand-block">
+      <div class="brand-logo">
+        <svg width="300" height="78" viewBox="0 0 300 78" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="46" font-family="Cormorant Garamond,Playfair Display,Georgia,serif" font-weight="500" font-size="54" letter-spacing="2" fill="#ffffff">SPANO</text>
+          <line x1="0" y1="58" x2="300" y2="58" stroke="#ffffff" stroke-width=".6" opacity=".5"/>
+          <text x="300" y="72" text-anchor="end" font-family="Inter,sans-serif" font-weight="400" font-size="10" letter-spacing="4" fill="#ffffff" opacity=".95">EXCELLENCE</text>
+        </svg>
+      </div>
+      <div class="brand-tagline">Ser muy bueno no es suficiente,<br><strong>hay que ser excelente.</strong></div>
+    </div>
+    <div class="doc-label">Diagnostico empresarial · 2 tests · 48 preguntas</div>
+    <h1 class="hero-title">Esta tu empresa preparada para <em>ganar</em><br>en la crisis de 2028?</h1>
+    <div class="hero-divider"></div>
+    <p class="hero-sub">Dos tests de diagnostico profesional. El primero mide tu blindaje defensivo frente a la potencial crisis economica que viene. El segundo, cuanto estas aprovechando la mayor oportunidad de la generacion: la disrupcion de la inteligencia artificial. Cada test tarda 5-6 minutos.</p>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <div class="tab active" data-tab="defensivo">Test 1 · Manual defensivo</div>
+    <div class="tab" data-tab="ofensivo">Test 2 · Manual ofensivo IA</div>
+  </div>
+</nav>
+
+<div class="container">
+
+<section id="defensivo">
+  <div class="section-label">Test 1 · Manual defensivo</div>
+  <h2>Esta tu empresa preparada para la <em>crisis de 2028</em>?</h2>
+  <p class="lead">Cuestionario de autoevaluacion para empresas españolas (pyme y mediana empresa). Mide tu blindaje real frente a un escenario adverso. La probabilidad acumulada calibrada por SPANO de un escenario adverso 2026-2030 es del 50%.</p>
+  <div class="alert alert-info" style="margin-bottom:0">
+    <strong>Como usar este manual.</strong> 1) Responde las 24 preguntas con sinceridad. 2) El indice de resiliencia 0-80 jerarquiza tus prioridades. 3) Cada bloque debil debe convertirse en un proyecto con plazo y responsable interno. 4) Reevalua cada 12 meses. <em>Foco critico: el bloque G (estructura y proteccion del patrimonio) pesa el 25% porque es el unico totalmente reversible si actuas antes de la crisis e irreversible si actuas despues.</em>
+  </div>
+  <div class="quiz" id="quizContainer">
+<div class="quiz-block" style="border-left-color:#2D4263"><h4><span class="block-id">Bloque A.</span><span class="block-name">Liquidez, tesoreria y margen</span><span class="weight">PESO 17%</span></h4>
+<div class="desc">Caja, prevision rolling y rentabilidad real por linea de negocio.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">A.1</span> ¿Tienes caja o lineas de credito disponibles para cubrir 6 meses o mas de gastos fijos sin ingresos?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_A_0_0" name="A_0" value="0"><label for="r_A_0_0" class="quiz-opt">No (menos de 3 meses)</label>
+<input type="radio" class="quiz-radio v5" id="r_A_0_1" name="A_0" value="5"><label for="r_A_0_1" class="quiz-opt">3-6 meses</label>
+<input type="radio" class="quiz-radio v10" id="r_A_0_2" name="A_0" value="10"><label for="r_A_0_2" class="quiz-opt">Mas de 6 meses</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">A.2</span> ¿Controlas mensualmente el flujo de caja, cobros, pagos, vencimientos fiscales y laborales, y necesidades de circulante de los proximos 90 dias?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_A_1_0" name="A_1" value="0"><label for="r_A_1_0" class="quiz-opt">No, revision reactiva</label>
+<input type="radio" class="quiz-radio v5" id="r_A_1_1" name="A_1" value="5"><label for="r_A_1_1" class="quiz-opt">Si, sin prevision formal</label>
+<input type="radio" class="quiz-radio v10" id="r_A_1_2" name="A_1" value="10"><label for="r_A_1_2" class="quiz-opt">Si, con prevision rolling de tesoreria a 13 semanas</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">A.3</span> ¿Conoces la rentabilidad real por linea de negocio, cliente o proyecto, y has identificado cuales destruyen margen?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_A_2_0" name="A_2" value="0"><label for="r_A_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_A_2_1" name="A_2" value="5"><label for="r_A_2_1" class="quiz-opt">Si, aproximada</label>
+<input type="radio" class="quiz-radio v10" id="r_A_2_2" name="A_2" value="10"><label for="r_A_2_2" class="quiz-opt">Si, con datos por linea/cliente/proyecto y decisiones tomadas</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">A.4</span> ¿Tienes diversificadas las entidades bancarias (2 o mas con lineas activas)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_A_3_0" name="A_3" value="0"><label for="r_A_3_0" class="quiz-opt">Una sola</label>
+<input type="radio" class="quiz-radio v5" id="r_A_3_1" name="A_3" value="5"><label for="r_A_3_1" class="quiz-opt">Dos</label>
+<input type="radio" class="quiz-radio v10" id="r_A_3_2" name="A_3" value="10"><label for="r_A_3_2" class="quiz-opt">Tres o mas</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#3D5A40"><h4><span class="block-id">Bloque B.</span><span class="block-name">Estructura financiera y deuda</span><span class="weight">PESO 15%</span></h4>
+<div class="desc">Apalancamiento, exposicion al ciclo de tipos y mapa completo de deuda y garantias.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">B.1</span> Ratio deuda financiera neta / EBITDA</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_B_0_0" name="B_0" value="0"><label for="r_B_0_0" class="quiz-opt">Mas de 3x</label>
+<input type="radio" class="quiz-radio v5" id="r_B_0_1" name="B_0" value="5"><label for="r_B_0_1" class="quiz-opt">2-3x</label>
+<input type="radio" class="quiz-radio v10" id="r_B_0_2" name="B_0" value="10"><label for="r_B_0_2" class="quiz-opt">2x o menos</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">B.2</span> ¿Tienes mapeada toda tu deuda financiera y contingente (prestamos, polizas, leasing, confirming, factoring, avales, CIRBE) con vencimientos, coste, garantias y covenants?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_B_1_0" name="B_1" value="0"><label for="r_B_1_0" class="quiz-opt">No existe mapa completo</label>
+<input type="radio" class="quiz-radio v5" id="r_B_1_1" name="B_1" value="5"><label for="r_B_1_1" class="quiz-opt">Existe parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_B_1_2" name="B_1" value="10"><label for="r_B_1_2" class="quiz-opt">Si, actualizado y revisado trimestralmente</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">B.3</span> ¿Vence mas del 30% de tu deuda en los proximos 24 meses?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_B_2_0" name="B_2" value="0"><label for="r_B_2_0" class="quiz-opt">Si</label>
+<input type="radio" class="quiz-radio v5" id="r_B_2_1" name="B_2" value="5"><label for="r_B_2_1" class="quiz-opt">Parcialmente (15-30%)</label>
+<input type="radio" class="quiz-radio v10" id="r_B_2_2" name="B_2" value="10"><label for="r_B_2_2" class="quiz-opt">No</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#5C4A36"><h4><span class="block-id">Bloque C.</span><span class="block-name">Diversificacion clientes/proveedores</span><span class="weight">PESO 8%</span></h4>
+<div class="desc">Concentracion de riesgo comercial.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">C.1</span> ¿Algun cliente concentra mas del 25% de tu facturacion?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_C_0_0" name="C_0" value="0"><label for="r_C_0_0" class="quiz-opt">Si, uno con mas del 40%</label>
+<input type="radio" class="quiz-radio v5" id="r_C_0_1" name="C_0" value="5"><label for="r_C_0_1" class="quiz-opt">Si, 25-40%</label>
+<input type="radio" class="quiz-radio v10" id="r_C_0_2" name="C_0" value="10"><label for="r_C_0_2" class="quiz-opt">No, ninguno mas del 25%</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">C.2</span> ¿Dependes de un proveedor unico para algun input critico?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_C_1_0" name="C_1" value="0"><label for="r_C_1_0" class="quiz-opt">Si, sin alternativa</label>
+<input type="radio" class="quiz-radio v5" id="r_C_1_1" name="C_1" value="5"><label for="r_C_1_1" class="quiz-opt">Si, pero hay alternativa</label>
+<input type="radio" class="quiz-radio v10" id="r_C_1_2" name="C_1" value="10"><label for="r_C_1_2" class="quiz-opt">No, multiproveedor</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#1A2845"><h4><span class="block-id">Bloque D.</span><span class="block-name">Riesgo de modelo de negocio ante IA</span><span class="weight">PESO 12%</span></h4>
+<div class="desc">Exposicion de tu modelo de negocio a la comoditizacion por IA generativa.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">D.1</span> ¿Has identificado que procesos de tu empresa pueden ser automatizados por IA generativa en 2-3 años?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_D_0_0" name="D_0" value="0"><label for="r_D_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_D_0_1" name="D_0" value="5"><label for="r_D_0_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_D_0_2" name="D_0" value="10"><label for="r_D_0_2" class="quiz-opt">Si, plan documentado</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">D.2</span> ¿Tienes plan de reciclaje y formacion para los puestos expuestos?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_D_1_0" name="D_1" value="0"><label for="r_D_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_D_1_1" name="D_1" value="5"><label for="r_D_1_1" class="quiz-opt">Informal</label>
+<input type="radio" class="quiz-radio v10" id="r_D_1_2" name="D_1" value="10"><label for="r_D_1_2" class="quiz-opt">Si, plan formal</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">D.3</span> ¿Has identificado que parte de tu facturacion procede de servicios, tareas o productos que pueden convertirse en commodity por IA en los proximos 24-36 meses?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_D_2_0" name="D_2" value="0"><label for="r_D_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_D_2_1" name="D_2" value="5"><label for="r_D_2_1" class="quiz-opt">Si, aproximada</label>
+<input type="radio" class="quiz-radio v10" id="r_D_2_2" name="D_2" value="10"><label for="r_D_2_2" class="quiz-opt">Si, con plan de sustitucion, reposicionamiento o mejora de margen</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#8B6914"><h4><span class="block-id">Bloque E.</span><span class="block-name">Talento, personas clave y sucesion</span><span class="weight">PESO 8%</span></h4>
+<div class="desc">Dependencia de individuos y gobernanza.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">E.1</span> ¿La salida del CEO o socio principal, o de 1-2 personas clave, pondria en riesgo la viabilidad?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_E_0_0" name="E_0" value="0"><label for="r_E_0_0" class="quiz-opt">Si, gravemente</label>
+<input type="radio" class="quiz-radio v5" id="r_E_0_1" name="E_0" value="5"><label for="r_E_0_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_E_0_2" name="E_0" value="10"><label for="r_E_0_2" class="quiz-opt">No, hay sucesion documentada</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">E.2</span> ¿Tienes pacto de socios y protocolo familiar actualizados?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_E_1_0" name="E_1" value="0"><label for="r_E_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_E_1_1" name="E_1" value="5"><label for="r_E_1_1" class="quiz-opt">Si, antiguo (mas de 5 años)</label>
+<input type="radio" class="quiz-radio v10" id="r_E_1_2" name="E_1" value="10"><label for="r_E_1_2" class="quiz-opt">Si, actualizado</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#4A4A4A"><h4><span class="block-id">Bloque F.</span><span class="block-name">Ciberseguridad, datos, seguros y contingencias</span><span class="weight">PESO 15%</span></h4>
+<div class="desc">Continuidad de negocio, proteccion de datos con IA, polizas criticas y contingencias ocultas.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">F.1</span> ¿Tienes plan de continuidad ante caida de sistemas, ciberataque, perdida de datos o indisponibilidad del proveedor tecnologico principal?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_F_0_0" name="F_0" value="0"><label for="r_F_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_F_0_1" name="F_0" value="5"><label for="r_F_0_1" class="quiz-opt">Si, documentado pero no probado</label>
+<input type="radio" class="quiz-radio v10" id="r_F_0_2" name="F_0" value="10"><label for="r_F_0_2" class="quiz-opt">Si, probado al menos una vez en los ultimos 12 meses</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">F.2</span> ¿Tienes actualizado el cumplimiento de proteccion de datos, contratos con encargados, brechas, permisos internos y politica de uso de herramientas IA?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_F_1_0" name="F_1" value="0"><label for="r_F_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_F_1_1" name="F_1" value="5"><label for="r_F_1_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_F_1_2" name="F_1" value="10"><label for="r_F_1_2" class="quiz-opt">Si, revisado en los ultimos 24 meses</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">F.3</span> ¿Tienes revisadas las polizas criticas (RC, D y O, ciberriesgo, daños, perdida de beneficios, credito y caucion) conforme al riesgo real de la empresa?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_F_2_0" name="F_2" value="0"><label for="r_F_2_0" class="quiz-opt">No / basicas sin revision</label>
+<input type="radio" class="quiz-radio v5" id="r_F_2_1" name="F_2" value="5"><label for="r_F_2_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_F_2_2" name="F_2" value="10"><label for="r_F_2_2" class="quiz-opt">Si, revisadas en los ultimos 12-24 meses</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">F.4</span> ¿Has revisado en los ultimos 24 meses contingencias fiscales, laborales, mercantiles y societarias que puedan aflorar en una inspeccion, venta, financiacion o crisis?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_F_3_0" name="F_3" value="0"><label for="r_F_3_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_F_3_1" name="F_3" value="5"><label for="r_F_3_1" class="quiz-opt">Revision parcial</label>
+<input type="radio" class="quiz-radio v10" id="r_F_3_2" name="F_3" value="10"><label for="r_F_3_2" class="quiz-opt">Si, revision integral con plan de correccion</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#5C1A1A"><h4><span class="block-id">Bloque G.</span><span class="block-name">Estructura y proteccion del patrimonio</span><span class="weight">PESO 25%</span></h4>
+<div class="desc">Bloque critico. Holding, separacion actividad/patrimonio, empresa familiar.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.1</span> ¿Tienes separados juridicamente actividad economica y patrimonio (inmuebles, IP, financiero)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_0_0" name="G_0" value="0"><label for="r_G_0_0" class="quiz-opt">Todo en la sociedad operativa</label>
+<input type="radio" class="quiz-radio v5" id="r_G_0_1" name="G_0" value="5"><label for="r_G_0_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_G_0_2" name="G_0" value="10"><label for="r_G_0_2" class="quiz-opt">Holding con filiales operativa y patrimonial</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.2</span> ¿La estructura holding tiene sustancia economica real, contabilidad separada, funciones definidas, contratos intragrupo y documentacion de operaciones vinculadas (art. 18 LIS)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_1_0" name="G_1" value="0"><label for="r_G_1_0" class="quiz-opt">No / formal</label>
+<input type="radio" class="quiz-radio v5" id="r_G_1_1" name="G_1" value="5"><label for="r_G_1_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_G_1_2" name="G_1" value="10"><label for="r_G_1_2" class="quiz-opt">Si, documentado y revisado</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.3</span> ¿Las operaciones de reestructuracion societaria realizadas o previstas tienen motivo economico valido documentado distinto del mero ahorro fiscal (art. 89.2 LIS, Cap. VII Titulo VII LIS)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_2_0" name="G_2" value="0"><label for="r_G_2_0" class="quiz-opt">No se ha analizado</label>
+<input type="radio" class="quiz-radio v5" id="r_G_2_1" name="G_2" value="5"><label for="r_G_2_1" class="quiz-opt">Hay motivos pero no suficientemente documentados</label>
+<input type="radio" class="quiz-radio v10" id="r_G_2_2" name="G_2" value="10"><label for="r_G_2_2" class="quiz-opt">Si, memoria economica y juridica completa</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.4</span> ¿El regimen patrimonial personal del socio (capitulaciones, separacion de bienes, testamento) esta optimizado fiscalmente por CCAA aplicable?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_3_0" name="G_3" value="0"><label for="r_G_3_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_G_3_1" name="G_3" value="5"><label for="r_G_3_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_G_3_2" name="G_3" value="10"><label for="r_G_3_2" class="quiz-opt">Si, plan integral</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.5</span> ¿Activos de alto valor (inmuebles, marca, IP) titulados en entidad distinta de la operativa, con contratos a precio de mercado y documentacion art. 18 LIS?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_4_0" name="G_4" value="0"><label for="r_G_4_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_G_4_1" name="G_4" value="5"><label for="r_G_4_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_G_4_2" name="G_4" value="10"><label for="r_G_4_2" class="quiz-opt">Si, plenamente documentado</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">G.6</span> ¿Has analizado la aplicacion del regimen de empresa familiar (art. 4.Ocho.Dos LPat y art. 20.2.c LISD) persona por persona del grupo familiar para exencion en Patrimonio y bonificacion 95-99% en Sucesiones/Donaciones?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_G_5_0" name="G_5" value="0"><label for="r_G_5_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_G_5_1" name="G_5" value="5"><label for="r_G_5_1" class="quiz-opt">Si, parcial</label>
+<input type="radio" class="quiz-radio v10" id="r_G_5_2" name="G_5" value="10"><label for="r_G_5_2" class="quiz-opt">Si, plenamente aplicado y revisado</label>
+</div></div>
+</div>
+  </div>
+  <div class="result-fallback" id="quizFallback">
+    <h3>Para calcular tu Indice de Resiliencia</h3>
+    <p>Has marcado tus respuestas arriba (las ves resaltadas en color). Para obtener tu <strong>puntuacion automatica 0-80</strong> y las <strong>recomendaciones personalizadas por bloque</strong>, este archivo necesita ejecutarse en un navegador real. La vista previa de WhatsApp bloquea el calculo por seguridad.</p>
+    <div class="rf-steps">
+      <p><strong>iPhone:</strong> toca el icono compartir arriba a la derecha y elige <strong>Abrir en Safari</strong>.</p>
+      <p><strong>Android:</strong> toca los tres puntos arriba a la derecha y elige <strong>Abrir con Chrome</strong>.</p>
+      <p><strong>Ordenador:</strong> guarda el archivo y abrelo con doble clic.</p>
+    </div>
+    <p class="rf-cta">Si prefieres que te enviemos el enlace web directo o el calculo asistido por un asesor, escribenos a <a href="mailto:servicioscentrales@grupospano.com">servicioscentrales@grupospano.com</a></p>
+  </div>
+  <div class="quiz-result" id="quizResult" style="display:none">
+    <div style="display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:10px;color:var(--accent-light);text-transform:uppercase;letter-spacing:3px;font-weight:500">Indice de resiliencia</div>
+        <div><span class="score-big" id="scoreVal">0</span><span style="font-family:var(--serif);font-size:32px;color:#9a968f"> / 80</span></div>
+        <div id="scoreProgress" style="font-size:11px;color:var(--accent-light);margin-top:4px;letter-spacing:.5px"></div>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div id="scoreLabel" style="font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:6px"></div>
+        <div class="score-bar"><div class="score-bar-fill" id="scoreFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <h4>Diagnostico por bloque</h4>
+    <div class="block-bars" id="blockBars"></div>
+    <div id="recList"></div>
+    <div class="controls" style="margin-top:24px">
+      <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn ghost" onclick="resetQuiz()">Reiniciar</button>
+    </div>
+  </div>
+  <div class="legal-note">
+    <strong>Nota tecnica sobre la estructura holding (bloque G).</strong> La separacion actividad/patrimonio exige precision normativa caso a caso. Puntos criticos: (i) sustancia economica de la holding (art. 5.2 LIS); (ii) arrendamiento de inmuebles (art. 5.1 LIS) exige persona empleada con contrato laboral y jornada completa; (iii) operaciones vinculadas (art. 18 LIS); (iv) motivo economico valido en reestructuraciones Capitulo VII Titulo VII LIS (consultas DGT V0177-22, V1280-22); (v) regimen de empresa familiar (art. 4.Ocho.Dos LPat y art. 20.2.c LISD) persona por persona del grupo familiar.
+  </div>
+</section>
+
+<section id="ofensivo">
+  <div class="section-label">Test 2 · Manual ofensivo IA</div>
+  <h2>Como subirte a la <em>locomotora</em> de la IA</h2>
+  <p class="lead">Toda gran crisis crea mas millonarios que los veinte años previos combinados. La asimetria 2028 sera historica: empresas que multiplicaran cuota, capturaran talento liberado y adquiriran negocios viables a precio de saldo. Este cuestionario mide si tu empresa esta en la locomotora o en el anden.</p>
+  <div class="alert alert-good" style="margin-bottom:24px">
+    <strong>Como usar este manual.</strong> Responde las 24 preguntas. El indice de captura IA 0-80 te dice que vagon ocupas. Cada bloque debil debe convertirse en iniciativa con responsable y plazo. Es complementario al test defensivo: una empresa puede tener excelente blindaje y estar en el anden tecnologico, o estar en la locomotora con el patrimonio sin proteger. La excelencia exige ambos.
+  </div>
+  <div class="quiz" id="offQuizContainer" style="border-left:3px solid var(--accent);background:#fbf9f5">
+<div class="quiz-block" style="border-left-color:#8B7355"><h4><span class="block-id">Bloque OA.</span><span class="block-name">Vision estrategica IA</span><span class="weight">PESO 15%</span></h4>
+<div class="desc">Hoja de ruta, ventaja diferencial y metricas propias de IA en el plan estrategico.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OA.1</span> ¿Tienes una hoja de ruta IA 2026-2028 documentada (no solo intenciones)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OA_0_0" name="off_OA_0" value="0"><label for="r_off_OA_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OA_0_1" name="off_OA_0" value="5"><label for="r_off_OA_0_1" class="quiz-opt">En borrador</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OA_0_2" name="off_OA_0" value="10"><label for="r_off_OA_0_2" class="quiz-opt">Si, formal y comunicada</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OA.2</span> ¿Has identificado donde la IA da ventaja diferencial competitiva vs donde solo iguala al mercado?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OA_1_0" name="off_OA_1" value="0"><label for="r_off_OA_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OA_1_1" name="off_OA_1" value="5"><label for="r_off_OA_1_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OA_1_2" name="off_OA_1" value="10"><label for="r_off_OA_1_2" class="quiz-opt">Si, mapeado por proceso</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OA.3</span> ¿La estrategia IA esta integrada en el plan estrategico general, con indicadores propios de seguimiento?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OA_2_0" name="off_OA_2" value="0"><label for="r_off_OA_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OA_2_1" name="off_OA_2" value="5"><label for="r_off_OA_2_1" class="quiz-opt">Mencionada</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OA_2_2" name="off_OA_2" value="10"><label for="r_off_OA_2_2" class="quiz-opt">Si, con indicadores medibles</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#3D5A40"><h4><span class="block-id">Bloque OB.</span><span class="block-name">Adopcion tecnologica y datos</span><span class="weight">PESO 18%</span></h4>
+<div class="desc">Calidad de datos, herramientas para la plantilla y procesos en produccion.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OB.1</span> ¿Has desplegado al menos 3 procesos con IA en produccion real (no pilotos)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OB_0_0" name="off_OB_0" value="0"><label for="r_off_OB_0_0" class="quiz-opt">Ninguno</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OB_0_1" name="off_OB_0" value="5"><label for="r_off_OB_0_1" class="quiz-opt">1-2</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OB_0_2" name="off_OB_0" value="10"><label for="r_off_OB_0_2" class="quiz-opt">3 o mas en produccion</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OB.2</span> ¿Tienes tus datos empresariales ordenados, accesibles y con calidad suficiente para que la IA pueda utilizarlos con seguridad?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OB_1_0" name="off_OB_1" value="0"><label for="r_off_OB_1_0" class="quiz-opt">No, datos dispersos</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OB_1_1" name="off_OB_1" value="5"><label for="r_off_OB_1_1" class="quiz-opt">Parcialmente, con silos o baja calidad</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OB_1_2" name="off_OB_1" value="10"><label for="r_off_OB_1_2" class="quiz-opt">Si, datos estructurados con permisos y uso seguro</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OB.3</span> ¿Has implementado copilot o asistente IA para la plantilla con uso medible?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OB_2_0" name="off_OB_2" value="0"><label for="r_off_OB_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OB_2_1" name="off_OB_2" value="5"><label for="r_off_OB_2_1" class="quiz-opt">Solo IT/Marketing</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OB_2_2" name="off_OB_2" value="10"><label for="r_off_OB_2_2" class="quiz-opt">Si, toda la plantilla con metricas</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#B89968"><h4><span class="block-id">Bloque OC.</span><span class="block-name">Talento y cultura</span><span class="weight">PESO 13%</span></h4>
+<div class="desc">Formacion, liderazgo IA y captacion de talento.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OC.1</span> ¿Has formado al menos al 50% de la plantilla en uso productivo de IA generativa?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OC_0_0" name="off_OC_0" value="0"><label for="r_off_OC_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OC_0_1" name="off_OC_0" value="5"><label for="r_off_OC_0_1" class="quiz-opt">10-50%</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OC_0_2" name="off_OC_0" value="10"><label for="r_off_OC_0_2" class="quiz-opt">Mas del 50%</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OC.2</span> ¿Existe una persona responsable de impulsar la adopcion de IA, con tiempo asignado, autoridad interna y objetivos concretos?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OC_1_0" name="off_OC_1" value="0"><label for="r_off_OC_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OC_1_1" name="off_OC_1" value="5"><label for="r_off_OC_1_1" class="quiz-opt">Si, informalmente</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OC_1_2" name="off_OC_1" value="10"><label for="r_off_OC_1_2" class="quiz-opt">Si, con funciones, objetivos y seguimiento</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OC.3</span> ¿Has incorporado nuevo talento tecnico-IA o lo cubres con partnerships estables?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OC_2_0" name="off_OC_2" value="0"><label for="r_off_OC_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OC_2_1" name="off_OC_2" value="5"><label for="r_off_OC_2_1" class="quiz-opt">Proveedor puntual</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OC_2_2" name="off_OC_2" value="10"><label for="r_off_OC_2_2" class="quiz-opt">Si, equipo interno o partner estrategico</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#5C4A36"><h4><span class="block-id">Bloque OD.</span><span class="block-name">Productos, clientes y modelo de negocio</span><span class="weight">PESO 18%</span></h4>
+<div class="desc">Productos IA-nativos, rediseño de modelo, oportunidades comerciales y ventaja competitiva sostenible.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OD.1</span> ¿Has lanzado al menos un producto o servicio nuevo habilitado por IA?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OD_0_0" name="off_OD_0" value="0"><label for="r_off_OD_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OD_0_1" name="off_OD_0" value="5"><label for="r_off_OD_0_1" class="quiz-opt">En desarrollo</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OD_0_2" name="off_OD_0" value="10"><label for="r_off_OD_0_2" class="quiz-opt">Si, lanzado al mercado</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OD.2</span> ¿Has rediseñado tu modelo de negocio (pricing, canales, propuesta de valor) para capturar el valor de la IA?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OD_1_0" name="off_OD_1" value="0"><label for="r_off_OD_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OD_1_1" name="off_OD_1" value="5"><label for="r_off_OD_1_1" class="quiz-opt">Pequeños ajustes</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OD_1_2" name="off_OD_1" value="10"><label for="r_off_OD_1_2" class="quiz-opt">Si, rediseño profundo</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OD.3</span> ¿Has identificado oportunidades comerciales concretas que la IA permite capturar antes que tus competidores?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OD_2_0" name="off_OD_2" value="0"><label for="r_off_OD_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OD_2_1" name="off_OD_2" value="5"><label for="r_off_OD_2_1" class="quiz-opt">Las observamos</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OD_2_2" name="off_OD_2" value="10"><label for="r_off_OD_2_2" class="quiz-opt">Si, plan ofensivo activo</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OD.4</span> ¿Has definido que parte de tu ventaja competitiva seguira siendo propia aunque todos tus competidores usen las mismas herramientas de IA?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OD_3_0" name="off_OD_3" value="0"><label for="r_off_OD_3_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OD_3_1" name="off_OD_3" value="5"><label for="r_off_OD_3_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OD_3_2" name="off_OD_3" value="10"><label for="r_off_OD_3_2" class="quiz-opt">Si, ventaja definida y protegida</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#2D4263"><h4><span class="block-id">Bloque OE.</span><span class="block-name">Operaciones y productividad</span><span class="weight">PESO 13%</span></h4>
+<div class="desc">Medicion de impacto IA, objetivos cuantitativos y rediseño profundo de procesos.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OE.1</span> ¿Mides el ahorro de tiempo, mejora de margen, reduccion de errores o aumento de produccion generado por el uso de IA?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OE_0_0" name="off_OE_0" value="0"><label for="r_off_OE_0_0" class="quiz-opt">No se mide</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OE_0_1" name="off_OE_0" value="5"><label for="r_off_OE_0_1" class="quiz-opt">Se mide de forma aproximada</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OE_0_2" name="off_OE_0" value="10"><label for="r_off_OE_0_2" class="quiz-opt">Si, con metricas periodicas por area/proceso</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OE.2</span> ¿Tienes objetivos cuantitativos de eficiencia IA por area con seguimiento periodico?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OE_1_0" name="off_OE_1" value="0"><label for="r_off_OE_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OE_1_1" name="off_OE_1" value="5"><label for="r_off_OE_1_1" class="quiz-opt">Solo cualitativos</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OE_1_2" name="off_OE_1" value="10"><label for="r_off_OE_1_2" class="quiz-opt">Si, cuantitativos y revisados</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OE.3</span> ¿Has rediseñado procesos completos para aprovechar IA (no solo automatizado tareas individuales)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OE_2_0" name="off_OE_2" value="0"><label for="r_off_OE_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OE_2_1" name="off_OE_2" value="5"><label for="r_off_OE_2_1" class="quiz-opt">Tareas sueltas</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OE_2_2" name="off_OE_2" value="10"><label for="r_off_OE_2_2" class="quiz-opt">Si, procesos rediseñados end-to-end</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#1A2845"><h4><span class="block-id">Bloque OF.</span><span class="block-name">Compliance IA, IP y revision humana</span><span class="weight">PESO 18%</span></h4>
+<div class="desc">Politica interna, blindaje juridico, Reglamento UE 2024/1689 y supervision humana de outputs.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OF.1</span> ¿Tienes una estrategia clara de datos como activo competitivo (propiedad, calidad, consentimientos)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OF_0_0" name="off_OF_0" value="0"><label for="r_off_OF_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OF_0_1" name="off_OF_0" value="5"><label for="r_off_OF_0_1" class="quiz-opt">Informal</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OF_0_2" name="off_OF_0" value="10"><label for="r_off_OF_0_2" class="quiz-opt">Si, politica formal de datos</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OF.2</span> ¿Has protegido juridicamente los activos creados o utilizados con IA (bases de datos, documentos internos, instrucciones, modelos, know-how, secretos empresariales y propiedad intelectual)?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OF_1_0" name="off_OF_1" value="0"><label for="r_off_OF_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OF_1_1" name="off_OF_1" value="5"><label for="r_off_OF_1_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OF_1_2" name="off_OF_1" value="10"><label for="r_off_OF_1_2" class="quiz-opt">Si, con contratos, politicas internas y clausulas especificas</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OF.3</span> ¿Cumples con el Reglamento UE de IA 2024/1689 (clasificacion de sistemas, transparencia, gobernanza) segun el calendario del art. 113?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OF_2_0" name="off_OF_2" value="0"><label for="r_off_OF_2_0" class="quiz-opt">No analizado</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OF_2_1" name="off_OF_2" value="5"><label for="r_off_OF_2_1" class="quiz-opt">Analisis en curso</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OF_2_2" name="off_OF_2" value="10"><label for="r_off_OF_2_2" class="quiz-opt">Cumplimiento documentado</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OF.4</span> ¿Existe una politica interna clara sobre que herramientas de IA pueden usarse, que datos pueden introducirse y que usos estan prohibidos?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OF_3_0" name="off_OF_3" value="0"><label for="r_off_OF_3_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OF_3_1" name="off_OF_3" value="5"><label for="r_off_OF_3_1" class="quiz-opt">Si, informal o parcial</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OF_3_2" name="off_OF_3" value="10"><label for="r_off_OF_3_2" class="quiz-opt">Si, escrita, comunicada y revisada</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OF.5</span> ¿Los resultados generados por IA que afectan a clientes, decisiones relevantes o documentacion critica son revisados por una persona competente antes de usarse?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OF_4_0" name="off_OF_4" value="0"><label for="r_off_OF_4_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OF_4_1" name="off_OF_4" value="5"><label for="r_off_OF_4_1" class="quiz-opt">A veces</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OF_4_2" name="off_OF_4" value="10"><label for="r_off_OF_4_2" class="quiz-opt">Si, siempre que el impacto sea relevante</label>
+</div></div>
+</div>
+<div class="quiz-block" style="border-left-color:#5C1A1A"><h4><span class="block-id">Bloque OG.</span><span class="block-name">Captura de mercado y oportunidad competitiva</span><span class="weight">PESO 5%</span></h4>
+<div class="desc">Capacidad para absorber demanda liberada y oportunidades de consolidacion.</div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OG.1</span> ¿Tienes capacidad comercial, operativa y financiera para absorber mas demanda si competidores menos preparados pierden clientes?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OG_0_0" name="off_OG_0" value="0"><label for="r_off_OG_0_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OG_0_1" name="off_OG_0" value="5"><label for="r_off_OG_0_1" class="quiz-opt">Parcialmente</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OG_0_2" name="off_OG_0" value="10"><label for="r_off_OG_0_2" class="quiz-opt">Si, con capacidad disponible o escalable</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OG.2</span> ¿Has identificado competidores, carteras de clientes, activos o talento que podrian estar disponibles en un escenario de disrupcion o crisis?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OG_1_0" name="off_OG_1" value="0"><label for="r_off_OG_1_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OG_1_1" name="off_OG_1" value="5"><label for="r_off_OG_1_1" class="quiz-opt">Conocidos sin analisis</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OG_1_2" name="off_OG_1" value="10"><label for="r_off_OG_1_2" class="quiz-opt">Si, mapeados y valorados</label>
+</div></div>
+<div class="quiz-q"><div class="qtext"><span class="qnum">OG.3</span> ¿Tienes capacidad financiera (caja + financiacion) para adquirir competidores debilitados o consolidar sectorialmente?</div><div class="quiz-opts">
+<input type="radio" class="quiz-radio v0" id="r_off_OG_2_0" name="off_OG_2" value="0"><label for="r_off_OG_2_0" class="quiz-opt">No</label>
+<input type="radio" class="quiz-radio v5" id="r_off_OG_2_1" name="off_OG_2" value="5"><label for="r_off_OG_2_1" class="quiz-opt">Limitada</label>
+<input type="radio" class="quiz-radio v10" id="r_off_OG_2_2" name="off_OG_2" value="10"><label for="r_off_OG_2_2" class="quiz-opt">Si, con plan de financiacion</label>
+</div></div>
+</div>
+  </div>
+  <div class="result-fallback" id="offQuizFallback" style="background:linear-gradient(135deg,#0a0a0a 0%,#1a1408 100%)">
+    <h3>Para calcular tu Indice de Captura IA</h3>
+    <p>Has marcado tus respuestas arriba. Para obtener tu <strong>puntuacion automatica 0-80</strong> (locomotora, primeros vagones, cola del tren o anden) y las <strong>recomendaciones por bloque</strong>, abre este archivo en un navegador real.</p>
+    <div class="rf-steps">
+      <p><strong>iPhone:</strong> compartir y <strong>Abrir en Safari</strong>.</p>
+      <p><strong>Android:</strong> menu y <strong>Abrir con Chrome</strong>.</p>
+      <p><strong>Ordenador:</strong> doble clic en el archivo.</p>
+    </div>
+    <p class="rf-cta">Calculo asistido por asesor en <a href="mailto:servicioscentrales@grupospano.com">servicioscentrales@grupospano.com</a></p>
+  </div>
+  <div class="quiz-result" id="offQuizResult" style="display:none;background:linear-gradient(135deg,#0a0a0a 0%,#1a1408 100%)">
+    <div style="display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:10px;color:var(--accent-light);text-transform:uppercase;letter-spacing:3px;font-weight:500">Indice de captura IA</div>
+        <div><span class="score-big" id="offScoreVal">0</span><span style="font-family:var(--serif);font-size:32px;color:#9a968f"> / 80</span></div>
+        <div id="offScoreProgress" style="font-size:11px;color:var(--accent-light);margin-top:4px;letter-spacing:.5px"></div>
+      </div>
+      <div style="flex:1;min-width:240px">
+        <div id="offScoreLabel" style="font-family:var(--serif);font-size:24px;font-weight:500;margin-bottom:6px"></div>
+        <div class="score-bar"><div class="score-bar-fill offensive" id="offScoreFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <h4>Diagnostico por bloque ofensivo</h4>
+    <div class="block-bars" id="offBlockBars"></div>
+    <div id="offRecList"></div>
+    <div class="controls" style="margin-top:24px">
+      <button class="btn" onclick="window.print()">Imprimir / Guardar PDF</button>
+      <button class="btn ghost" onclick="resetOffQuiz()">Reiniciar</button>
+    </div>
+  </div>
+  <div class="legal-note">
+    <strong>Nota tecnica · Reglamento (UE) 2024/1689 de IA.</strong> Calendario art. 113: 2 feb 2025 (Capitulos I y II — prohibiciones); 2 ago 2025 (Cap. III seccion 4, V — GPAI, VII — gobernanza, XII — sanciones y art. 78); 2 ago 2026 (aplicacion general); 2 ago 2027 (art. 6.1 — sistemas de alto riesgo Anexo III).
+  </div>
+</section>
+
+<section id="contacto" style="border-bottom:none">
+  <div class="ornament"><div class="line"></div><div class="sym">§</div><div class="line"></div></div>
+  <h2 style="text-align:center">Quieres el <em>analisis completo</em>?</h2>
+  <p class="lead" style="text-align:center;margin:0 auto 20px">Estos dos tests son solo el punto de partida. El informe estrategico completo SPANO incluye ademas los 4 escenarios macroeconomicos 2026-2030, el mapa sectorial por las 21 secciones CNAE, las recomendaciones por sector y el decalogo de la empresa ganadora 2028.</p>
+  <div style="text-align:center;margin-top:24px">
+    <p style="font-size:14px;color:var(--muted)">Solicitalo en <strong style="color:var(--ink)">servicioscentrales@grupospano.com</strong> o agenda una sesion gratuita de diagnostico en <a href="https://spanoasesores.com" target="_blank" style="color:var(--accent)">spanoasesores.com</a></p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <div class="ft-logo">
+    <svg width="200" height="56" viewBox="0 0 200 56" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="34" font-family="Cormorant Garamond,Georgia,serif" font-weight="500" font-size="38" letter-spacing="1.5" fill="#ffffff">SPANO</text>
+      <line x1="0" y1="42" x2="200" y2="42" stroke="#ffffff" stroke-width=".5" opacity=".4"/>
+      <text x="200" y="52" text-anchor="end" font-family="Inter,sans-serif" font-weight="400" font-size="8" letter-spacing="3" fill="#ffffff" opacity=".85">EXCELLENCE</text>
+    </svg>
+  </div>
+  <div>SPANO EXCELLENCE · TESTS DE DIAGNOSTICO EMPRESARIAL 2028 · v4.0 MAYO 2026</div>
+  <div class="ft-tag">Ser muy bueno no es suficiente, hay que ser excelente</div>
+</footer>
+
+<script>
+var fb1 = document.getElementById("quizFallback");
+var fb2 = document.getElementById("offQuizFallback");
+if(fb1) fb1.style.display = "none";
+if(fb2) fb2.style.display = "none";
+
+document.querySelectorAll(".tab").forEach(function(t){
+  t.addEventListener("click", function(){
+    var id = t.dataset.tab;
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("active");});
+    t.classList.add("active");
+    document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"});
+  });
+});
+
+var BLOCKS_META = [
+  {id:"A",name:"Liquidez, tesoreria y margen",weight:17,total:4},
+  {id:"B",name:"Estructura financiera y deuda",weight:15,total:3},
+  {id:"C",name:"Diversificacion clientes/proveedores",weight:8,total:2},
+  {id:"D",name:"Riesgo de modelo de negocio ante IA",weight:12,total:3},
+  {id:"E",name:"Talento, personas clave y sucesion",weight:8,total:2},
+  {id:"F",name:"Ciberseguridad, datos, seguros y contingencias",weight:15,total:4},
+  {id:"G",name:"Estructura y proteccion del patrimonio",weight:25,total:6}
+];
+var BLOCK_COLORS = {A:"#2D4263",B:"#3D5A40",C:"#5C4A36",D:"#1A2845",E:"#8B6914",F:"#4A4A4A",G:"#5C1A1A"};
+var OFFBLOCKS_META = [
+  {id:"OA",name:"Vision estrategica IA",weight:15,total:3},
+  {id:"OB",name:"Adopcion tecnologica y datos",weight:18,total:3},
+  {id:"OC",name:"Talento y cultura",weight:13,total:3},
+  {id:"OD",name:"Productos, clientes y modelo de negocio",weight:18,total:4},
+  {id:"OE",name:"Operaciones y productividad",weight:13,total:3},
+  {id:"OF",name:"Compliance IA, IP y revision humana",weight:18,total:5},
+  {id:"OG",name:"Captura de mercado y oportunidad competitiva",weight:5,total:3}
+];
+var OFFBLOCK_COLORS = {OA:"#8B7355",OB:"#3D5A40",OC:"#B89968",OD:"#5C4A36",OE:"#2D4263",OF:"#1A2845",OG:"#5C1A1A"};
+
+var state = {};
+var offState = {};
+
+document.querySelectorAll("#quizContainer .quiz-radio").forEach(function(r){
+  r.addEventListener("change", function(){
+    if(r.checked){
+      state[r.name] = parseInt(r.value);
+      updateScore();
+    }
+  });
+});
+document.querySelectorAll("#offQuizContainer .quiz-radio").forEach(function(r){
+  r.addEventListener("change", function(){
+    if(r.checked){
+      var key = r.name.replace(/^off_/, "");
+      offState[key] = parseInt(r.value);
+      updateOffScore();
+    }
+  });
+});
+
+function computeScore(stateObj, metaArr){
+  var totalScore = 0, answered = 0, totalQ = 0;
+  var blockScores = {};
+  metaArr.forEach(function(b){
+    var blockRaw = 0, blockMax = 0, blockAnswered = 0;
+    for(var i = 0; i < b.total; i++){
+      totalQ++; blockMax += 10;
+      var qid = b.id + "_" + i;
+      if(stateObj[qid] !== undefined){blockRaw += stateObj[qid]; blockAnswered++; answered++;}
+    }
+    var pctRaw = blockMax > 0 ? blockRaw / blockMax : 0;
+    blockScores[b.id] = {pct:pctRaw, name:b.name, weight:b.weight, answered:blockAnswered, total:b.total};
+    totalScore += pctRaw * b.weight;
+  });
+  return {score80:Math.round(totalScore * 0.8), answered:answered, totalQ:totalQ, blockScores:blockScores};
+}
+
+function renderBars(blockScores, colorMap, containerId){
+  var bb = document.getElementById(containerId);
+  var html = "";
+  Object.keys(blockScores).forEach(function(k){
+    var b = blockScores[k];
+    var pct = (b.pct * 100).toFixed(0);
+    var color = colorMap[k];
+    html += '<div class="bb-row"><div><div class="bb-name">' + b.name + '</div><span class="bb-note">' + b.answered + '/' + b.total + ' respondidas, peso ' + b.weight + '%</span></div><div class="bb-bar"><div class="bb-fill" style="width:' + pct + '%;background:' + color + '"></div></div><div style="text-align:right;font-family:Cormorant Garamond,serif;font-size:18px;font-weight:500;color:' + color + '">' + pct + '%</div></div>';
+  });
+  bb.innerHTML = html;
+}
+
+function updateScore(){
+  var r = computeScore(state, BLOCKS_META);
+  var result = document.getElementById("quizResult");
+  if(r.answered === 0){result.style.display = "none"; return;}
+  result.style.display = "block";
+  document.getElementById("scoreVal").textContent = r.score80;
+  document.getElementById("scoreFill").style.width = (r.score80/80*100) + "%";
+  document.getElementById("scoreProgress").textContent = r.answered + " de " + r.totalQ + " respondidas (" + Math.round(r.answered/r.totalQ*100) + "%)";
+  var label, color, recClass;
+  if(r.score80 >= 65){label = "Empresa altamente resiliente"; color = "#a8c89c"; recClass = "rec-good";}
+  else if(r.score80 >= 45){label = "Resiliencia media"; color = "#a8b9d4"; recClass = "rec-mid";}
+  else if(r.score80 >= 25){label = "Empresa vulnerable"; color = "#dcc28e"; recClass = "rec-vul";}
+  else{label = "Riesgo critico"; color = "#d9a8a8"; recClass = "rec-crit";}
+  var lbl = document.getElementById("scoreLabel");
+  lbl.textContent = label; lbl.style.color = color;
+  renderBars(r.blockScores, BLOCK_COLORS, "blockBars");
+  var rec = "<h4>Diagnostico general</h4>";
+  rec += '<div class="score-rec ' + recClass + '"><strong>' + label + '.</strong> ';
+  if(r.score80 >= 65) rec += "Tu empresa tiene una posicion defensiva solida. Manten la revision anual de los siete bloques.";
+  else if(r.score80 >= 45) rec += "Tu empresa tiene resiliencia media. Diseña un plan de mejora a 12 meses sobre los bloques mas debiles. Prioriza el bloque G.";
+  else if(r.score80 >= 25) rec += "Tu empresa es vulnerable a un escenario adverso. Necesitas intervencion prioritaria en los bloques A, B y G.";
+  else rec += "Riesgo critico. Recomendamos diagnostico integral inmediato. La probabilidad acumulada de escenarios adversos en 2026-2030 alcanza el 50%.";
+  rec += "</div>";
+  rec += "<h4>Proximo paso</h4>";
+  rec += '<div class="score-rec rec-mid">Contacta con SPANO Excellence en servicioscentrales@grupospano.com para una sesion gratuita de diagnostico patrimonial.</div>';
+  document.getElementById("recList").innerHTML = rec;
+}
+
+function updateOffScore(){
+  var r = computeScore(offState, OFFBLOCKS_META);
+  var result = document.getElementById("offQuizResult");
+  if(r.answered === 0){result.style.display = "none"; return;}
+  result.style.display = "block";
+  document.getElementById("offScoreVal").textContent = r.score80;
+  document.getElementById("offScoreFill").style.width = (r.score80/80*100) + "%";
+  document.getElementById("offScoreProgress").textContent = r.answered + " de " + r.totalQ + " respondidas (" + Math.round(r.answered/r.totalQ*100) + "%)";
+  var label, color, recClass;
+  if(r.score80 >= 65){label = "En la locomotora, empresa pionera"; color = "#a8c89c"; recClass = "rec-good";}
+  else if(r.score80 >= 45){label = "Primeros vagones, empresa que avanza"; color = "#B89968"; recClass = "rec-mid";}
+  else if(r.score80 >= 25){label = "Cola del tren, empresa rezagada"; color = "#dcc28e"; recClass = "rec-vul";}
+  else{label = "En el anden, empresa a la deriva"; color = "#d9a8a8"; recClass = "rec-crit";}
+  var lbl = document.getElementById("offScoreLabel");
+  lbl.textContent = label; lbl.style.color = color;
+  renderBars(r.blockScores, OFFBLOCK_COLORS, "offBlockBars");
+  var rec = "<h4>Diagnostico ofensivo</h4>";
+  rec += '<div class="score-rec ' + recClass + '"><strong>' + label + '.</strong> ';
+  if(r.score80 >= 65) rec += "Tu empresa esta capturando activamente el excedente de la disrupcion IA.";
+  else if(r.score80 >= 45) rec += "Tu empresa avanza pero no lidera. Tienes una ventana de 12-18 meses para subir a la cabecera.";
+  else if(r.score80 >= 25) rec += "Tu empresa esta rezagada. La ventana para subir al vagon principal se cierra en 2026-2027.";
+  else rec += "Tu empresa esta en el anden. Riesgo de obsolescencia competitiva en 24-36 meses.";
+  rec += "</div>";
+  rec += "<h4>Proximo paso</h4>";
+  rec += '<div class="score-rec rec-mid">Contacta con SPANO Excellence en servicioscentrales@grupospano.com para una sesion gratuita de diagnostico estrategico IA.</div>';
+  document.getElementById("offRecList").innerHTML = rec;
+}
+
+function resetQuiz(){
+  Object.keys(state).forEach(function(k){delete state[k];});
+  document.querySelectorAll("#quizContainer .quiz-radio").forEach(function(r){r.checked = false;});
+  document.getElementById("quizResult").style.display = "none";
+  window.scrollTo({top:document.getElementById("defensivo").offsetTop-60, behavior:"smooth"});
+}
+function resetOffQuiz(){
+  Object.keys(offState).forEach(function(k){delete offState[k];});
+  document.querySelectorAll("#offQuizContainer .quiz-radio").forEach(function(r){r.checked = false;});
+  document.getElementById("offQuizResult").style.display = "none";
+  window.scrollTo({top:document.getElementById("ofensivo").offsetTop-60, behavior:"smooth"});
+}
+
+var sections = ["defensivo","ofensivo"];
+window.addEventListener("scroll", function(){
+  var y = window.scrollY + 100;
+  var active = sections[0];
+  sections.forEach(function(id){
+    var el = document.getElementById(id);
+    if(el && el.offsetTop <= y) active = id;
+  });
+  document.querySelectorAll(".tab").forEach(function(t){
+    t.classList.toggle("active", t.dataset.tab === active);
+  });
+});
+</script>
+
+</body>
+</html>
